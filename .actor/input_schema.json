@@ -7,23 +7,30 @@
       "title": "Action",
       "type": "string",
       "description": "Operation to execute in batch mode.",
-      "enum": ["scan_stablecoin_yields", "scan_pendle_fixed_yields", "compare_yield_risk_adjusted"],
+      "enum": [
+        "scan_stablecoin_yields",
+        "scan_pendle_fixed_yields",
+        "compare_yield_risk_adjusted"
+      ],
       "default": "scan_stablecoin_yields"
     },
     "minTvlUsd": {
       "title": "Minimum TVL (USD)",
       "type": "number",
-      "default": 5000000
+      "default": 5000000,
+      "description": "Exclude pools below this TVL floor in USD."
     },
     "minApyPct": {
       "title": "Minimum APY (%)",
       "type": "number",
-      "default": 1.0
+      "default": 1.0,
+      "description": "Exclude pools below this total APY percentage."
     },
     "maxApyPct": {
       "title": "Maximum APY (%)",
       "type": "number",
-      "default": 80.0
+      "default": 80.0,
+      "description": "Exclude outlier pools above this total APY percentage."
     },
     "chains": {
       "title": "Chains Filter",
@@ -35,40 +42,51 @@
     "minLiquidityUsd": {
       "title": "Minimum Pendle Liquidity (USD)",
       "type": "number",
-      "default": 500000
+      "default": 500000,
+      "description": "Exclude Pendle markets below this USD liquidity floor."
     },
     "stablecoinsOnly": {
       "title": "Stablecoins Only",
       "type": "boolean",
-      "default": true
+      "default": true,
+      "description": "Filter Pendle fixed-rate markets to stablecoin pools only."
     },
     "minDaysLeft": {
       "title": "Minimum Days to Maturity",
       "type": "number",
-      "default": 5
+      "default": 5,
+      "description": "Exclude Pendle markets maturing sooner than this many days."
     },
     "maxResults": {
       "title": "Max Results",
       "type": "integer",
       "default": 20,
       "minimum": 1,
-      "maximum": 100
+      "maximum": 100,
+      "description": "Maximum ranked rows returned."
     },
     "capitalUsd": {
       "title": "Capital (USD)",
       "type": "number",
-      "default": 10000
+      "default": 10000,
+      "description": "Capital amount in USD for allocation simulation."
     },
     "horizonDays": {
       "title": "Holding Horizon (Days)",
       "type": "number",
-      "default": 90
+      "default": 90,
+      "description": "Expected holding period in days for net yield calculation."
     },
     "riskProfile": {
       "title": "Risk Profile",
       "type": "string",
-      "enum": ["conservative", "balanced", "aggressive"],
-      "default": "balanced"
+      "enum": [
+        "conservative",
+        "balanced",
+        "aggressive"
+      ],
+      "default": "balanced",
+      "description": "Allocation risk profile (conservative, balanced, or aggressive)."
     }
   }
 }
