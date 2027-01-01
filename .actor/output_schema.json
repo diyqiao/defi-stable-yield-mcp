@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "DeFi Stablecoin Yield MCP Output",
+  "description": "Risk-stratified DeFiLlama stablecoin yields, Pendle v2 fixed-rate PT markets, and risk-adjusted allocation plans saved to the default dataset.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

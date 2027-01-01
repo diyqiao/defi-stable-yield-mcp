@@ -1,0 +1,31 @@
+DeFi Stablecoin Yield, Pendle PT & Risk-Adjusted Allocator MCP Server
+======================================================================
+
+Zero-proxy Model Context Protocol (MCP) server and Apify Actor written in pure Python 3.12 standard library (zero third-party wheels, zero residential proxies).
+
+Companion browser calculators:
+- FundingEdge Tools: https://fundingedgetools.com/
+- PolyEdge Tools:    https://polyedgelab.com/
+
+1. Included Tools
+- scan_stablecoin_yields:      Scans DeFiLlama stablecoin pools stratified into tier1_bluechip, tier2_credit_curated, and tier3_incentive_other with base_share_pct and TVL filters.
+- scan_pendle_fixed_yields:    Scans active Pendle v2 fixed-rate PT markets across Ethereum, Arbitrum, Base, BSC, and HyperEVM computing implied-vs-floating spread and days to maturity.
+- compare_yield_risk_adjusted: Deterministic capital allocator combining risk profiles (conservative/balanced/aggressive) with live Hyperliquid HLP vault APR and gas/fee drag amortization.
+
+2. Dual Runtime Modes
+- Apify Standby MCP Mode (APIFY_META_ORIGIN=STANDBY or MCP_STANDBY_MODE=1):
+  * GET  /health  -> readiness probe (answers x-apify-container-server-readiness-probe with HTTP 200)
+  * POST /mcp     -> JSON-RPC 2.0 (initialize, tools/list, tools/call)
+- Apify Batch Actor Mode (default when APIFY_META_ORIGIN != STANDBY):
+  * Reads INPUT JSON from APIFY_INPUT_JSON, Apify default Key-Value Store, or stdin.
+  * Runs the requested action, pushes output to the default dataset, emits Pay-Per-Event charge, and exits 0.
+
+3. Pay-Per-Event Pricing Events (.actor/pay_per_event.json)
+- scan-stablecoin-yields:      $0.002 / call
+- scan-pendle-fixed-yields:    $0.003 / call
+- compare-yield-risk-adjusted: $0.001 / call
+
+4. Local Verification
+- python -m unittest discover -s tests -v
+
+Research and risk-modeling software only. Not financial advice.

@@ -1,0 +1,21 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "actorChargeEvents": {
+    "scan-stablecoin-yields": {
+      "eventTitle": "Stablecoin Yield Tier Scan",
+      "eventDescription": "Scans DeFiLlama stablecoin pools stratified by protocol tier and organic base yield share.",
+      "eventPriceUsd": 0.002
+    },
+    "scan-pendle-fixed-yields": {
+      "eventTitle": "Pendle v2 Fixed-Rate PT Scan",
+      "eventDescription": "Lists active Pendle v2 fixed-rate PT markets across 5 chains with implied-vs-floating spread.",
+      "eventPriceUsd": 0.003
+    },
+    "compare-yield-risk-adjusted": {
+      "eventTitle": "Risk-Adjusted Yield Allocation",
+      "eventDescription": "Deterministic stablecoin allocator incorporating live Hyperliquid HLP vault APR and gas drag.",
+      "eventPriceUsd": 0.001
+    }
+  }
+}

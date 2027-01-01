@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "defi-stable-yield-mcp",
+  "title": "DeFi Stablecoin Yield & Pendle PT Fixed-Rate MCP Server",
+  "description": "Zero-proxy DeFiLlama risk-stratified stablecoin yield scanner, Pendle v2 fixed-rate PT market scanner, and deterministic capital allocator with live Hyperliquid HLP APR exposed as an Apify Actor and HTTP MCP JSON-RPC 2.0 server.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512,
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 120,
+    "memoryMbytes": 256
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "readme": "../USAGE.txt",
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "AI",
+    "DEVELOPER_TOOLS",
+    "MCP_SERVERS"
+  ]
+}
